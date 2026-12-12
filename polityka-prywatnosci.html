@@ -25,18 +25,26 @@
     gtag('set', 'ads_data_redaction', true);
   })();
 </script>
-<script>(function(w,d,s,l,i){ if(!i || i.indexOf('XXXX')>-1) return;
-  w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
-  var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
-  j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-E6PCPDJEGD"></script>
+<!-- Google Analytics 4 – ładowany WYŁĄCZNIE po zgodzie na pliki analityczne -->
 <script>
-  gtag('js', new Date());
-  gtag('config', 'G-E6PCPDJEGD');
-  /* gtag('config', 'AW-XXXXXXXXXX'); */
+  window.loadGA = function () {
+    if (window.__gaLoaded) return;
+    window.__gaLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-E6PCPDJEGD';
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', 'G-E6PCPDJEGD');
+  };
+  try {
+    var _c = JSON.parse(localStorage.getItem('krem_consent') || 'null');
+    if (_c && _c.analytics) window.loadGA();
+  } catch (e) {}
 </script>
 <title>Polityka prywatności – Krem Beauty</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -97,7 +105,7 @@
 </head>
 <body>
 <nav class="pp-nav">
-  <a href="index.html" aria-label="Krem Beauty"><img src="images/logo.png" alt="Krem Beauty"></a>
+  <a href="index.html" aria-label="Krem Beauty"><img src="images/logo.webp" alt="Krem Beauty"></a>
   <div class="pp-nav-right">
     <a href="index.html" class="back" id="backLink">← Powrót na stronę główną</a>
     <span class="pp-lang"><button type="button" data-l="pl">PL</button><span class="sep">/</span><button type="button" data-l="en">EN</button><span class="sep">/</span><button type="button" data-l="uk">UA</button></span>
@@ -394,7 +402,7 @@
   var CKEY='krem_consent';
   function readC(){try{return JSON.parse(localStorage.getItem(CKEY)||'null');}catch(e){return null;}}
   function saveC(o){try{localStorage.setItem(CKEY,JSON.stringify(o));}catch(e){}}
-  function applyC(o){try{gtag('consent','update',{analytics_storage:o.analytics?'granted':'denied',ad_storage:o.ads?'granted':'denied',ad_user_data:o.ads?'granted':'denied',ad_personalization:o.ads?'granted':'denied'});}catch(e){}try{window.dataLayer.push({event:'consent_update',analytics_consent:!!o.analytics,ads_consent:!!o.ads});}catch(e){}}
+  function applyC(o){try{gtag('consent','update',{analytics_storage:o.analytics?'granted':'denied',ad_storage:o.ads?'granted':'denied',ad_user_data:o.ads?'granted':'denied',ad_personalization:o.ads?'granted':'denied'});}catch(e){}try{window.dataLayer.push({event:'consent_update',analytics_consent:!!o.analytics,ads_consent:!!o.ads});}catch(e){}if(o.analytics&&window.loadGA){try{window.loadGA();}catch(e){}}}
   var banner=document.getElementById('ccBanner'),modal=document.getElementById('ccModal'),cbA=document.getElementById('ccAnalytics'),cbAds=document.getElementById('ccAds');
   function openModal(){var c=readC()||{analytics:false,ads:false};if(cbA)cbA.checked=!!c.analytics;if(cbAds)cbAds.checked=!!c.ads;if(modal)modal.classList.add('show');}
   function closeModal(){if(modal)modal.classList.remove('show');}
